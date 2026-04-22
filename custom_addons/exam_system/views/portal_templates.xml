@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================================================
+         DASHBOARD
+         ====================================================== -->
+    <template id="portal_dashboard" name="Examination Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <title>Exam Dashboard</title>
+                <meta name="description" content="View your upcoming and active exams."/>
+                <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"/>
+                <link rel="stylesheet" t-attf-href="/exam_system/static/src/css/exam_styles.css"/>
+            </t>
+            <div class="o_exam_dashboard">
+                <!-- Hero -->
+                <div class="exam-dashboard-hero">
+                    <div style="position:relative;z-index:1;">
+                        <div class="exam-hero-title">Examination Portal</div>
+                        <div class="exam-hero-subtitle">
+                            <t t-if="student">
+                                Welcome back, <strong><t t-esc="student.name"/></strong>
+                                -- Your upcoming exams are listed below.
+                            </t>
+                            <t t-else="">
+                                Welcome! View your scheduled exams below.
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards -->
+                <div class="exam-cards-container">
+                    <t t-if="exams_active or exams_upcoming or finished_sessions">
+                        <!-- Active Exams -->
+                        <t t-if="exams_active">
+                            <div class="exam-section-title">Active Now</div>
+                            <div class="exam-grid" style="margin-bottom:48px;">
+                                <t t-foreach="exams_active" t-as="exam">
+                                    <a t-attf-href="/exam/take/#{exam.id}" class="exam-card">
+                                        <div class="exam-card-status active">Active</div>
+                                        <div class="exam-card-title"><t t-esc="exam.name"/></div>
+                                        <div class="exam-card-subject">
+                                            <i class="fa fa-book" title="Subject"/> <t t-esc="exam.subject_id.name"/> |
+                                            <t t-esc="exam.level_id.name"/>
+                                        </div>
+                                        <div class="exam-card-meta">
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-clock-o" title="Start duration"/>
+                                                <span>Starts: <t t-esc="exam.start_time"/></span>
+                                            </div>
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-hourglass-half" title="Duration"/>
+                                                <span><t t-esc="exam.duration_minutes"/> minutes</span>
+                                            </div>
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-question-circle" title="Question count"/>
+                                                <span><t t-esc="exam.question_count"/> questions</span>
+                                            </div>
+                                        </div>
+                                        <div class="exam-card-footer">
+                                            <span class="exam-countdown-badge">In Progress</span>
+                                            <span class="exam-btn exam-btn-primary" style="font-size:0.85rem;padding:8px 16px;">
+                                                Enter Exam
+                                            </span>
+                                        </div>
+                                    </a>
+                                </t>
+                            </div>
+                        </t>
+
+                        <!-- Upcoming Exams -->
+                        <t t-if="exams_upcoming">
+                            <div class="exam-section-title">Upcoming Exams</div>
+                            <div class="exam-grid" style="margin-bottom:48px;">
+                                <t t-foreach="exams_upcoming" t-as="exam">
+                                    <div class="exam-card" style="cursor:default; opacity: 0.8;">
+                                        <div t-attf-class="exam-card-status #{exam.status}">
+                                            <t t-if="exam.status == 'draft'">Scheduled</t>
+                                            <t t-elif="exam.status == 'delayed'">Delayed</t>
+                                        </div>
+                                        <div class="exam-card-title"><t t-esc="exam.name"/></div>
+                                        <div class="exam-card-subject">
+                                            <i class="fa fa-book" title="Subject"/> <t t-esc="exam.subject_id.name"/> |
+                                            <t t-esc="exam.level_id.name"/>
+                                        </div>
+                                        <div class="exam-card-meta">
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-calendar" title="Scheduled date"/>
+                                                <span>Start: <t t-esc="exam.start_time"/></span>
+                                            </div>
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-hourglass-half" title="Duration"/>
+                                                <span><t t-esc="exam.duration_minutes"/> minutes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+
+                        <!-- Finished Exams -->
+                        <t t-if="finished_sessions">
+                            <div class="exam-section-title">Completed Exams</div>
+                            <div class="exam-grid">
+                                <t t-foreach="finished_sessions" t-as="session">
+                                    <t t-set="exam" t-value="session.exam_id"/>
+                                    <div class="exam-card" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);">
+                                        <div class="exam-card-status finished" style="background: #10b981;">Completed</div>
+                                        <div class="exam-card-title"><t t-esc="exam.name"/></div>
+                                        <div class="exam-card-subject">
+                                            <t t-esc="exam.subject_id.name"/>
+                                        </div>
+                                        <div class="exam-card-meta">
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-check-circle" style="color: #10b981;"/>
+                                                <span>Score: <strong><t t-esc="'%.0f' % session.score"/>%</strong></span>
+                                            </div>
+                                            <div class="exam-card-meta-item">
+                                                <i class="fa fa-calendar-check-o"/>
+                                                <span>Finished: <t t-esc="session.end_time.date()"/></span>
+                                            </div>
+                                        </div>
+                                        <div class="exam-card-footer">
+                                            <a t-attf-href="/exam/result/#{session.id}" class="exam-btn" style="border: 1px solid #6366f1; color: #6366f1; width: 100%; justify-content: center;">
+                                                View Results
+                                            </a>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <div class="exam-empty-state">
+                            <i class="fa fa-graduation-cap" title="No exams icon"/>
+                            <h3 style="font-size:1.3rem;font-weight:700;color:#94a3b8;margin-bottom:8px;">No Exams Available</h3>
+                            <p style="color:#64748b;">You don't have any exams scheduled right now.</p>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ======================================================
+         EXAM PAGE (LOCKDOWN)
+         ====================================================== -->
+    <template id="portal_exam_page" name="Take Exam">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <title><t t-esc="exam.name"/> - Examination</title>
+                <meta name="robots" content="noindex,nofollow"/>
+                <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"/>
+                <link rel="stylesheet" t-attf-href="/exam_system/static/src/css/exam_styles.css"/>
+            </t>
+            <!-- Fullscreen re-entry overlay -->
+            <div id="exam-fullscreen-overlay" class="exam-fullscreen-overlay hidden">
+                <div style="font-size:3rem;color:#6366f1;">[LOCK]</div>
+                <h2>Fullscreen Required</h2>
+                <p>This exam must be taken in fullscreen mode. Please click the button below to re-enter fullscreen and continue.</p>
+                <button id="btn-enter-fullscreen" class="exam-btn exam-btn-primary" style="font-size:1rem;padding:14px 32px;">
+                    Enter Fullscreen
+                </button>
+            </div>
+
+            <!-- Main Exam Page -->
+            <div
+                id="exam-lockdown-page"
+                class="o_exam_lockdown"
+                t-att-data-duration="exam.duration_minutes"
+                t-att-data-exam-id="exam.id"
+                t-att-data-is-admin="'1' if is_admin else '0'"
+                t-att-data-csrf="request.csrf_token()"
+            >
+                <!-- Top Bar -->
+                <div class="exam-topbar">
+                    <div class="exam-topbar-left">
+                        <div class="exam-topbar-logo">
+                           <i class="fa fa-pencil-square-o" title="Exam Icon" style="color:white;font-size:1.1rem;"/>
+                        </div>
+                        <div>
+                            <div class="exam-topbar-title"><t t-esc="exam.name"/></div>
+                            <div class="exam-topbar-subject">
+                                <t t-esc="exam.subject_id.name"/> |
+                                <t t-esc="exam.level_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="exam-topbar-center">
+                        <div id="exam-timer" class="exam-timer">--:--</div>
+                        <div class="exam-timer-label">Time Remaining</div>
+                    </div>
+                    <div class="exam-topbar-right">
+                        <t t-if="student">
+                            <span style="font-size:0.85rem;color:#94a3b8;">
+                                <i class="fa fa-user" title="Student"/> <t t-esc="student.name"/>
+                            </span>
+                        </t>
+                        <t t-if="is_admin">
+                            <button id="btn-admin-exit" class="exam-btn exam-btn-danger" style="padding:8px 16px;font-size:0.85rem;">
+                                Exit (Admin)
+                            </button>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Main Layout -->
+                <div class="exam-main-layout">
+                    <!-- Sidebar: Question Navigator -->
+                    <div class="exam-sidebar">
+                        <div class="exam-sidebar-title">Questions</div>
+                        <t t-foreach="exam.question_ids" t-as="question">
+                            <button
+                                t-attf-class="exam-q-nav-btn"
+                                t-att-data-index="question_index">
+                                Q<t t-esc="question_index + 1"/>: <t t-esc="question.question_text[:30]"/>...
+                            </button>
+                        </t>
+                    </div>
+
+                    <!-- Content Area -->
+                    <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+                        <form id="exam-form" method="POST" t-attf-action="/exam/submit/#{exam.id}" style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" id="exam-timed-out-field" name="timed_out" value="0"/>
+
+                            <div class="exam-content">
+                                <t t-foreach="exam.question_ids" t-as="question">
+                                    <div class="exam-question-card" style="display:none;">
+                                        <div class="exam-question-header">
+                                            <span class="exam-question-number">
+                                                Question <t t-esc="question_index + 1"/> of <t t-esc="len(exam.question_ids)"/>
+                                            </span>
+                                            <span class="exam-question-points">
+                                                <t t-esc="question.points"/> pt<t t-if="question.points != 1">s</t>
+                                            </span>
+                                        </div>
+                                        <div class="exam-question-text">
+                                            <t t-esc="question.question_text"/>
+                                        </div>
+                                        <div class="exam-choices">
+                                            <t t-foreach="question.answer_ids" t-as="answer">
+                                                <label class="exam-choice-label">
+                                                    <input type="radio"
+                                                           t-attf-name="question_#{question.id}"
+                                                           t-att-value="answer.id"/>
+                                                    <div class="exam-choice-indicator">
+                                                        <t t-esc="answer.label"/>
+                                                    </div>
+                                                    <div class="exam-choice-text">
+                                                        <t t-esc="answer.answer_text"/>
+                                                    </div>
+                                                </label>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Navigation Footer -->
+                            <div class="exam-nav-footer" style="max-width:100%;padding:16px 40px;background:rgba(0,0,0,0.3);">
+                                <button type="button" id="btn-prev-question" class="exam-nav-btn" disabled="disabled">
+                                    &lt;-- Previous
+                                </button>
+                                <button type="button" id="btn-next-question" class="exam-nav-btn">
+                                    Next --&gt;
+                                </button>
+                                <button type="button" id="btn-submit-exam" class="exam-submit-btn" style="display:none;">
+                                    Submit Exam
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Bottom progress bar -->
+                <div class="exam-progress-bar-container">
+                    <div id="exam-progress-bar" class="exam-progress-bar" style="width:0%"/>
+                </div>
+            </div>
+
+            <script type="text/javascript" t-attf-src="/exam_system/static/src/js/exam_lockdown.js"/>
+        </t>
+    </template>
+
+    <!-- ======================================================
+         RESULT PAGE
+         ====================================================== -->
+    <template id="portal_exam_result" name="Exam Result">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <title>Exam Result - <t t-esc="exam.name"/></title>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"/>
+                <link rel="stylesheet" t-attf-href="/exam_system/static/src/css/exam_styles.css"/>
+            </t>
+            <div class="exam-result-page">
+                <div class="exam-result-card">
+                    <t t-set="passed" t-value="session.passed"/>
+                    <t t-set="score_deg" t-value="int(session.score * 3.6)"/>
+
+                    <!-- Score Ring -->
+                    <div t-attf-class="exam-result-score-ring #{('passed' if passed else 'failed')}"
+                         t-attf-style="--score-deg: #{score_deg}deg;">
+                        <div class="exam-result-score-ring-inner">
+                            <div class="exam-result-score-value">
+                                <t t-esc="'%.0f' % session.score"/>%
+                            </div>
+                            <div class="exam-result-score-label">Score</div>
+                        </div>
+                    </div>
+
+                    <!-- Status Badge -->
+                    <div t-attf-class="exam-result-status-badge #{('passed' if passed else 'failed')}">
+                        <t t-if="passed">Passed</t>
+                        <t t-else="">Not Passed</t>
+                    </div>
+
+                    <h2 style="font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:8px;">
+                        <t t-esc="exam.name"/>
+                    </h2>
+                    <p style="color:#94a3b8;margin-bottom:24px;">
+                        <t t-esc="exam.subject_id.name"/> | <t t-esc="exam.level_id.name"/>
+                    </p>
+
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;text-align:left;">
+                        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;">
+                            <div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Status</div>
+                            <div style="font-weight:600;color:#e2e8f0;"><t t-esc="session.status.replace('_',' ').title()"/></div>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:16px;">
+                            <div style="font-size:0.75rem;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Pass Score</div>
+                            <div style="font-weight:600;color:#e2e8f0;"><t t-esc="exam.pass_score"/>%</div>
+                        </div>
+                    </div>
+
+                    <a href="/exams" class="exam-btn exam-btn-primary" style="width:100%;justify-content:center;">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ======================================================
+         HELPER PAGES
+         ====================================================== -->
+    <template id="portal_access_denied" name="Exam Access Denied">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" t-attf-href="/exam_system/static/src/css/exam_styles.css"/>
+            </t>
+            <div class="exam-result-page">
+                <div class="exam-result-card" style="text-align:center;">
+                    <div style="font-size:4rem;margin-bottom:16px;">[DENIED]</div>
+                    <h2 style="color:#fff;font-weight:800;margin-bottom:8px;">Access Denied</h2>
+                    <p style="color:#94a3b8;margin-bottom:24px;">
+                        You are not enrolled in the subject for this exam: <strong><t t-esc="exam.name"/></strong>.
+                    </p>
+                    <a href="/exams" class="exam-btn exam-btn-primary" style="justify-content:center;">Back to Dashboard</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_exam_not_active" name="Exam Not Active">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <link rel="stylesheet" t-attf-href="/exam_system/static/src/css/exam_styles.css"/>
+            </t>
+            <div class="exam-result-page">
+                <div class="exam-result-card" style="text-align:center;">
+                    <div style="font-size:4rem;margin-bottom:16px;">[WAIT]</div>
+                    <h2 style="color:#fff;font-weight:800;margin-bottom:8px;">Exam Not Yet Active</h2>
+                    <p style="color:#94a3b8;margin-bottom:8px;">
+                        <strong style="color:#e2e8f0;"><t t-esc="exam.name"/></strong> has not started yet.
+                    </p>
+                    <p style="color:#64748b;margin-bottom:24px;">
+                        Status: <strong><t t-esc="exam.status"/></strong> |
+                        Starts at: <strong><t t-esc="exam.start_time"/></strong>
+                    </p>
+                    <a href="/exams" class="exam-btn exam-btn-primary" style="justify-content:center;">Back to Dashboard</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

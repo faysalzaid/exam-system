@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Subject Tree -->
+    <record id="view_exam_subject_tree" model="ir.ui.view">
+        <field name="name">exam.subject.tree</field>
+        <field name="model">exam.subject</field>
+        <field name="arch" type="xml">
+            <tree string="Subjects">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="level_id"/>
+                <field name="student_count"/>
+                <field name="exam_count"/>
+                <field name="active_exam_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Subject Form -->
+    <record id="view_exam_subject_form" model="ir.ui.view">
+        <field name="name">exam.subject.form</field>
+        <field name="model">exam.subject</field>
+        <field name="arch" type="xml">
+            <form string="Subject">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_students" type="object" class="oe_stat_button" icon="fa-users">
+                            <field name="student_count" string="Students" widget="statinfo"/>
+                        </button>
+                        <button type="object" name="action_view_students" class="oe_stat_button" icon="fa-file-text">
+                            <field name="exam_count" string="Exams" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Basic Info">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="level_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Active Exam">
+                            <field name="active_exam_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Students" name="students">
+                            <field name="student_ids">
+                                <tree>
+                                    <field name="student_code"/>
+                                    <field name="name"/>
+                                    <field name="level_id"/>
+                                    <field name="email"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Teachers" name="teachers">
+                            <field name="teacher_ids">
+                                <tree>
+                                    <field name="teacher_code"/>
+                                    <field name="name"/>
+                                    <field name="specialization"/>
+                                    <field name="email"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Exams" name="exams">
+                            <field name="exam_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="duration_minutes"/>
+                                    <field name="status"/>
+                                    <field name="question_count"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Subject Action -->
+    <record id="action_exam_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">exam.subject</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Subject!</p>
+        </field>
+    </record>
+</odoo>

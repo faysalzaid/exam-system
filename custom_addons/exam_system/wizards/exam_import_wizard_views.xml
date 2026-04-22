@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Import Wizard View -->
+    <record id="view_exam_import_wizard_form" model="ir.ui.view">
+        <field name="name">exam.import.wizard.form</field>
+        <field name="model">exam.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Exam Questions from Excel">
+                <sheet>
+                    <group string="Step 1  Download the Template">
+                        <div colspan="2">
+                            <p class="text-muted">
+                                Download the Excel template, fill in your questions and answers following the
+                                instructions on the <strong>Instructions</strong> sheet, then upload it below.
+                            </p>
+                            <button name="action_download_template" type="object"
+                                    string="  Download Exam Template (.xlsx)"
+                                    class="btn btn-secondary"/>
+                        </div>
+                    </group>
+                    <group string="Step 2  Upload Completed Template">
+                        <field name="exam_id" readonly="1"/>
+                        <field name="template_file" filename="template_filename"
+                               widget="binary" string="Completed Template File"/>
+                        <field name="template_filename" invisible="1"/>
+                        <field name="clear_existing"/>
+                    </group>
+                    <group string="Import Result" attrs="{'invisible': [('import_result', '=', False)]}">
+                        <field name="import_result" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_import" type="object" string="Import Questions"
+                            class="btn-primary"
+                            attrs="{'invisible': [('template_file', '=', False)]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

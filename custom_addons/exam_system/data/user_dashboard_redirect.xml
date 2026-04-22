@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Set the home action for the Administrator -->
+        <record id="base.user_admin" model="res.users">
+            <field name="home_action_id" ref="exam_system.action_exam_dashboard"/>
+        </record>
+
+        <!-- Set default home action for new users (via the user template) -->
+        <!-- Note: This depends on how Odoo creates users, but base.user_root's or others' settings might vary. -->
+        <!-- For Odoo 16, update the default internal user template if it exists, or just do it for student group. -->
+    </data>
+</odoo>

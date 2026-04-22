@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Clean Minimalist Login Layout -->
+    <template id="custom_login_layout" inherit_id="web.login_layout" name="Professional Clean Exam Login">
+        <xpath expr="//t[@t-set='body_classname']" position="replace">
+            <t t-set="body_classname" t-value="'exam-login-body'"/>
+        </xpath>
+        
+        <xpath expr="//div[hasclass('container')]" position="replace">
+            <style>
+                html, body {
+                    overflow-x: hidden !important;
+                    height: 100%;
+                    width: 100%;
+                    margin: 0 !important;
+                }
+                .exam-login-body {
+                    background: radial-gradient(circle at 20% 20%, #1e1e40, #0a0a14) !important;
+                    min-height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    font-family: 'Inter', -apple-system, sans-serif !important;
+                }
+                .exam-login-card {
+                    background: rgba(255, 255, 255, 0.03) !important;
+                    backdrop-filter: blur(30px);
+                    -webkit-backdrop-filter: blur(30px);
+                    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+                    border-radius: 32px !important;
+                    padding: 50px 40px;
+                    width: 100%;
+                    max-width: 420px;
+                    box-sizing: border-box;
+                    box-shadow: 0 50px 100px rgba(0, 0, 0, 0.7);
+                    text-align: center;
+                }
+                .exam-login-logo img {
+                    width: 80px;
+                    height: 80px;
+                    margin-bottom: 20px;
+                }
+                .exam-login-logo h2 {
+                    color: #fff;
+                    font-weight: 800;
+                    font-size: 1.75rem;
+                    margin-bottom: 8px;
+                }
+                .exam-login-logo p {
+                    color: #64748b;
+                    font-size: 0.95rem;
+                    margin-bottom: 45px;
+                }
+                
+                .exam-login-form-wrapper {
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
+                }
+                .exam-login-form {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center; 
+                    width: 100% !important;
+                }
+                .exam-login-form .mb-3, 
+                .exam-login-form .input-group,
+                .exam-login-form .form-group {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin-bottom: 30px !important;
+                    text-align: left;
+                }
+                .exam-login-form label {
+                    color: #94a3b8 !important;
+                    width: 100%;
+                    text-align: left;
+                    font-weight: 600 !important;
+                    font-size: 0.8rem !important;
+                    text-transform: uppercase;
+                    margin-bottom: 12px;
+                }
+                .exam-login-form .form-control {
+                    width: 100% !important;
+                    display: block !important;
+                    box-sizing: border-box !important;
+                    background: rgba(0, 0, 0, 0.2) !important;
+                    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+                    border-radius: 14px !important;
+                    color: #fff !important;
+                    padding: 14px 18px !important;
+                    font-size: 1rem !important;
+                }
+                
+                .exam-login-form .row,
+                .exam-login-form [class*="col-"] {
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    display: block !important;
+                }
+
+                .btn-exam-primary {
+                    width: 100% !important;
+                    display: block !important;
+                    background: #6366f1 !important;
+                    color: white !important;
+                    border: none !important;
+                    border-radius: 14px !important;
+                    padding: 16px !important;
+                    font-weight: 700 !important;
+                    margin-top: 15px !important;
+                    transition: all 0.2s;
+                }
+                
+                .exam-login-footer {
+                    margin-top: 40px;
+                    border-top: 1px solid rgba(255, 255, 255, 0.05);
+                    padding-top: 24px;
+                    width: 100%;
+                }
+                .security-tag {
+                    color: #334155;
+                    font-size: 0.7rem;
+                    text-transform: uppercase;
+                    letter-spacing: 2px;
+                }
+
+                @media (max-width: 480px) {
+                    .exam-login-card { padding: 40px 24px; }
+                }
+            </style>
+            
+            <div class="exam-login-card animate__animated animate__fadeIn">
+                <div class="exam-login-logo">
+                    <img t-attf-src="/exam_system/static/src/img/icon.png" alt="Logo"/>
+                    <h2>Examination System</h2>
+                    <p>Administrative Control Center</p>
+                </div>
+
+                <div class="exam-login-form-wrapper">
+                    <t t-out="0"/>
+                </div>
+                
+                <div class="exam-login-footer">
+                    <div class="security-tag">
+                        Security Tier 1 &amp;middot; <t t-esc="datetime.datetime.now().year"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Refined Form Elements Success Fix -->
+    <template id="custom_login_form_fields" inherit_id="web.login" name="Clean Form Fields Fix">
+        <!-- Add class to the form -->
+        <xpath expr="//form" position="attributes">
+            <attribute name="class" add="exam-login-form" separator=" "/>
+        </xpath>
+        
+        <!-- Style the submit button -->
+        <xpath expr="//button[@type='submit']" position="attributes">
+            <attribute name="class" add="btn-exam-primary" separator=" "/>
+        </xpath>
+        
+        <!-- Hide debug buttons and other standard injections -->
+        <xpath expr="//t[@t-if='debug']" position="replace"/>
+        <xpath expr="//div[hasclass('o_login_auth')]" position="replace"/>
+
+        <!-- Redirect to Dashboard -->
+        <xpath expr="//input[@name='redirect']" position="attributes">
+            <attribute name="t-att-value">redirect or '/web#action=exam_system.action_exam_dashboard'</attribute>
+        </xpath>
+    </template>
+</odoo>

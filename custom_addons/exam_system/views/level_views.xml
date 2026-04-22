@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Level Tree View -->
+    <record id="view_exam_level_tree" model="ir.ui.view">
+        <field name="name">exam.level.tree</field>
+        <field name="model">exam.level</field>
+        <field name="arch" type="xml">
+            <tree string="Levels" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="subject_count"/>
+                <field name="student_count"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Level Form View -->
+    <record id="view_exam_level_form" model="ir.ui.view">
+        <field name="name">exam.level.form</field>
+        <field name="model">exam.level</field>
+        <field name="arch" type="xml">
+            <form string="Level">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_subjects" type="object" class="oe_stat_button" icon="fa-book">
+                            <field name="subject_count" string="Subjects" widget="statinfo"/>
+                        </button>
+                        <button type="object" name="action_view_subjects" class="oe_stat_button" icon="fa-users">
+                            <field name="student_count" string="Students" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" attrs="{'invisible': [('active', '=', True)]}"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Subjects" name="subjects">
+                            <field name="subject_ids" mode="tree">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="student_count"/>
+                                    <field name="exam_count"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Level Action -->
+    <record id="action_exam_level" model="ir.actions.act_window">
+        <field name="name">Levels</field>
+        <field name="res_model">exam.level</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first Level!</p>
+            <p>Levels represent grades or school years (e.g. Grade 9, University Year 1).</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="exam_system.ExamDashboardMain" owl="1">
+        <div class="o_exam_dashboard_backend">
+            <div class="exam-dash-header">
+                <div class="h3">Examination System Overview</div>
+                <div class="text-muted">Welcome back, <t t-esc="state.data.user_name"/></div>
+            </div>
+
+            <div class="exam-dash-stats-grid">
+                <div class="exam-dash-stat-card" t-on-click="() => this.openAction('exam.level', [], 'Levels')">
+                    <div class="stat-icon"><i class="fa fa-cubes"/></div>
+                    <div class="stat-info">
+                        <div class="stat-value"><t t-esc="state.data.levels"/></div>
+                        <div class="stat-label">Levels</div>
+                    </div>
+                </div>
+                <div class="exam-dash-stat-card" t-on-click="() => this.openAction('exam.subject', [], 'Subjects')">
+                    <div class="stat-icon" style="background:#6366f1;"><i class="fa fa-book"/></div>
+                    <div class="stat-info">
+                        <div class="stat-value"><t t-esc="state.data.subjects"/></div>
+                        <div class="stat-label">Subjects</div>
+                    </div>
+                </div>
+                <div class="exam-dash-stat-card" t-on-click="() => this.openAction('exam.student', [], 'Students')">
+                    <div class="stat-icon" style="background:#10b981;"><i class="fa fa-users"/></div>
+                    <div class="stat-info">
+                        <div class="stat-value"><t t-esc="state.data.students"/></div>
+                        <div class="stat-label">Students</div>
+                    </div>
+                </div>
+                <div class="exam-dash-stat-card" t-on-click="() => this.openAction('exam.teacher', [], 'Teachers')">
+                    <div class="stat-icon" style="background:#f59e0b;"><i class="fa fa-user-tie"/></div>
+                    <div class="stat-info">
+                        <div class="stat-value"><t t-esc="state.data.teachers"/></div>
+                        <div class="stat-label">Teachers</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exam-dash-main-grid">
+                <!-- Active Exams -->
+                <div class="exam-dash-panel">
+                    <div class="panel-header">
+                        <span>Active Exams</span>
+                        <div class="badge-active"><t t-esc="state.data.exams_active"/> Live</div>
+                    </div>
+                    <div class="panel-content">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Exam</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="state.data.recent_exams" t-as="exam" t-key="exam.id">
+                                    <tr>
+                                        <td><strong><t t-esc="exam.name"/></strong></td>
+                                        <td><t t-esc="exam.subject"/></td>
+                                        <td>
+                                            <span t-attf-class="badge #{exam.status == 'active' ? 'bg-success' : 'bg-info'}">
+                                                <t t-esc="exam.status"/>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Shortcuts -->
+                <div class="exam-dash-panel">
+                    <div class="panel-header">Quick Actions</div>
+                    <div class="panel-content dash-shortcuts">
+                        <button class="btn btn-primary w-100" t-on-click="() => this.openAction('exam.exam', [], 'New Exam', 'form')">
+                            <i class="fa fa-plus-circle"/> Create New Exam
+                        </button>
+                        <button class="btn btn-outline-primary w-100" t-on-click="() => this.openAction('exam.session', [], 'All Results')">
+                            <i class="fa fa-poll"/> View All Results
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

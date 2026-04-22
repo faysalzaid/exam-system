@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Student Tree -->
+    <record id="view_exam_student_tree" model="ir.ui.view">
+        <field name="name">exam.student.tree</field>
+        <field name="model">exam.student</field>
+        <field name="arch" type="xml">
+            <tree string="Students">
+                <field name="student_code"/>
+                <field name="name"/>
+                <field name="level_id"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="user_id" string="Portal User"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Student Form -->
+    <record id="view_exam_student_form" model="ir.ui.view">
+        <field name="name">exam.student.form</field>
+        <field name="model">exam.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_grant_portal_access" type="object" string="Grant Portal Access"
+                            class="btn-primary"
+                            attrs="{'invisible': [('user_id', '!=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Student Full Name"/></h1>
+                        <h3><field name="student_code" readonly="1" placeholder="Auto-generated"/></h3>
+                    </div>
+                    <group>
+                        <group string="Personal Info">
+                            <field name="date_of_birth"/>
+                            <field name="gender"/>
+                            <field name="email"/>
+                            <field name="phone"/>
+                        </group>
+                        <group string="Academic Info">
+                            <field name="level_id"/>
+                            <field name="user_id" string="Portal Login"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enrolled Subjects" name="subjects">
+                            <field name="subject_ids" domain="[('level_id', '=', level_id)]">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="level_id"/>
+                                    <field name="active_exam_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Exam Results" name="sessions">
+                            <field name="session_ids" readonly="1">
+                                <tree>
+                                    <field name="exam_id"/>
+                                    <field name="start_time"/>
+                                    <field name="end_time"/>
+                                    <field name="status"/>
+                                    <field name="score" widget="progressbar"/>
+                                    <field name="passed"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Student Action -->
+    <record id="action_exam_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">exam.student</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first Student!</p>
+        </field>
+    </record>
+</odoo>

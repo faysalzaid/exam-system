@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- App Menu -->
+    <menuitem id="menu_exam_root"
+              name="Examination"
+              sequence="1"
+              web_icon="exam_system,static/src/img/icon.png"/>
+
+    <menuitem id="menu_exam_dashboard"
+              name="Dashboard"
+              parent="menu_exam_root"
+              action="action_exam_dashboard"
+              sequence="1"/>
+
+    <!-- Top-level menus -->
+    <menuitem id="menu_exam_main"
+              name="Management"
+              parent="menu_exam_root"
+              sequence="10"/>
+
+    <menuitem id="menu_exam_portal"
+              name="Student Portal"
+              parent="menu_exam_root"
+              action="action_exam_portal_redirect"
+              sequence="5"/>
+
+    <menuitem id="menu_exam_config"
+              name="Configuration"
+              parent="menu_exam_root"
+              sequence="99"/>
+
+    <!-- Main sub-menus -->
+    <menuitem id="menu_exam_exams"
+              name="Exams"
+              parent="menu_exam_main"
+              action="action_exam_exam"
+              sequence="10"/>
+
+    <menuitem id="menu_exam_students"
+              name="Students"
+              parent="menu_exam_main"
+              action="action_exam_student"
+              sequence="20"/>
+
+    <menuitem id="menu_exam_teachers"
+              name="Teachers"
+              parent="menu_exam_main"
+              action="action_exam_teacher"
+              sequence="30"/>
+
+    <menuitem id="menu_exam_subjects"
+              name="Subjects"
+              parent="menu_exam_main"
+              action="action_exam_subject"
+              sequence="40"/>
+
+    <!-- Configuration sub-menus -->
+    <menuitem id="menu_exam_levels"
+              name="Levels / Grades"
+              parent="menu_exam_config"
+              action="action_exam_level"
+              sequence="10"/>
+</odoo>

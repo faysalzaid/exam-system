@@ -1,0 +1,17 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_exam_level_admin,exam.level admin,model_exam_level,base.group_user,1,1,1,1
+access_exam_subject_admin,exam.subject admin,model_exam_subject,base.group_user,1,1,1,1
+access_exam_student_admin,exam.student admin,model_exam_student,base.group_user,1,1,1,1
+access_exam_teacher_admin,exam.teacher admin,model_exam_teacher,base.group_user,1,1,1,1
+access_exam_exam_admin,exam.exam admin,model_exam_exam,base.group_user,1,1,1,1
+access_exam_question_admin,exam.question admin,model_exam_question,base.group_user,1,1,1,1
+access_exam_answer_admin,exam.answer admin,model_exam_answer,base.group_user,1,1,1,1
+access_exam_session_admin,exam.session admin,model_exam_session,base.group_user,1,1,1,1
+access_exam_import_wizard_admin,exam.import.wizard admin,model_exam_import_wizard,base.group_user,1,1,1,1
+access_exam_level_portal,exam.level portal,model_exam_level,base.group_portal,1,0,0,0
+access_exam_subject_portal,exam.subject portal,model_exam_subject,base.group_portal,1,0,0,0
+access_exam_exam_portal,exam.exam portal,model_exam_exam,base.group_portal,1,0,0,0
+access_exam_question_portal,exam.question portal,model_exam_question,base.group_portal,1,0,0,0
+access_exam_answer_portal,exam.answer portal,model_exam_answer,base.group_portal,1,0,0,0
+access_exam_session_portal,exam.session portal,model_exam_session,base.group_portal,1,1,1,0
+access_exam_student_portal,exam.student portal,model_exam_student,base.group_portal,1,0,0,0

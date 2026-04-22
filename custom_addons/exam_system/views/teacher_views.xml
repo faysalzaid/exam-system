@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Teacher Tree -->
+    <record id="view_exam_teacher_tree" model="ir.ui.view">
+        <field name="name">exam.teacher.tree</field>
+        <field name="model">exam.teacher</field>
+        <field name="arch" type="xml">
+            <tree string="Teachers">
+                <field name="teacher_code"/>
+                <field name="name"/>
+                <field name="specialization"/>
+                <field name="email"/>
+                <field name="phone"/>
+                <field name="user_id" string="User Account"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Teacher Form -->
+    <record id="view_exam_teacher_form" model="ir.ui.view">
+        <field name="name">exam.teacher.form</field>
+        <field name="model">exam.teacher</field>
+        <field name="arch" type="xml">
+            <form string="Teacher">
+                <header>
+                    <button name="action_grant_internal_access" type="object" string="Grant Internal User Access"
+                            class="btn-primary"
+                            attrs="{'invisible': [('user_id', '!=', False)]}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Teacher Full Name"/></h1>
+                        <h3><field name="teacher_code" readonly="1" placeholder="Auto-generated"/></h3>
+                    </div>
+                    <group>
+                        <group string="Personal Info">
+                            <field name="email"/>
+                            <field name="phone"/>
+                            <field name="specialization"/>
+                        </group>
+                        <group string="System Info">
+                            <field name="user_id" string="User Account"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Assigned Subjects" name="subjects">
+                            <field name="subject_ids">
+                                <tree>
+                                    <field name="code"/>
+                                    <field name="name"/>
+                                    <field name="level_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Teacher Action -->
+    <record id="action_exam_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">exam.teacher</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first Teacher!</p>
+        </field>
+    </record>
+</odoo>
